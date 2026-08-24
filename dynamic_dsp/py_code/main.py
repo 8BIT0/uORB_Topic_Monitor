@@ -35,7 +35,15 @@ def update_topic():
     while decoder is not None:
         raw_topic = Socket.receive_topic()
         if (len(raw_topic) > 0):
-            decoder.decode_all_headers(raw_topic)
+            msg_lst = decoder.decode_all_headers(raw_topic)
+
+            for topic, data in msg_lst:
+                # display rate_ladrc_roll  message data
+                if topic == "rate_ladrc_roll":
+                    print(f'exp:{data.set_point :> 4.4f} mea:{data.cur_mea :> 4.4f} v1:{data.v1 :> 4.4f} v2:{data.v2 :> 4.4f} z1:{data.z1 :> 4.4f} z2:{data.z2 :> 4.4f}')
+
+                # display rate_ladrc_pitch message data
+                # display rate_ladrc_yaw   message data
 
 def main():
     update_heatshrink()

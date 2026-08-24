@@ -35,11 +35,11 @@ bool DataContainer::Uncompress_Single(uint16_t topic_id, const char* topic_name)
 
     field_list.clear();
 
-#ifdef SHOW_TOPIC_DETIAL
+// #ifdef SHOW_TOPIC_DETIAL
     if (topic_name) {
         printf(" ---- %s ----\n", topic_name);
     }
-#endif
+// #endif
 
     while (readNextField(field_length)) {
         const char *c_type = get_c_type(_decode_stream.p_buf[0]);

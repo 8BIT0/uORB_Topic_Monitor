@@ -2,8 +2,9 @@ from definition.share_data_header import *
 from definition.topic import *
 from file_generator import *
 import importlib.util
-import sys
 import queue
+import sys
+import re
 
 class Decoder(file_generator):
     def __init__(self, heatshrink_data:bytes):
@@ -15,7 +16,8 @@ class Decoder(file_generator):
     def decode_all_headers(self, data:bytes):
         header_size = ctypes.sizeof(share_data_header_t)
         offset = 0
-        
+        data_list = []
+
         while offset + header_size <= len(data):
             header = share_data_header_t.from_buffer_copy(data[offset : offset + header_size])
 
@@ -24,17 +26,23 @@ class Decoder(file_generator):
             topic_name = valid_bytes.decode("utf-8", errors="ignore")
             raw_data = data[offset + header_size: offset + header_size + header.size]
 
+            # check name validation
+            if self.__check_topic_name_validation__(topic_name) is False:
+                print(f'Invalid topic name {topic_name}')
+                continue
+
             self.__check_exsit__(header.id, topic_name)            
+
             # convert raw data
             struct_obj = self.__convert_raw_data__(header.id, raw_data)
 
             if struct_obj is not None:
-                # push data into queue
-
-                if topic_name == 'cpuload':
-                    print(f'ts:{struct_obj.timestamp} x:{struct_obj.load} y:{struct_obj.ram_usage}')
+                parse_data = (topic_name, struct_obj)
+                data_list.append(parse_data)
 
             offset += header_size + header.size
+
+        return data_list
 
     def __check_exsit__(self, id, name):
         if id not in self.__topic_map:
@@ -85,6 +93,12 @@ class Decoder(file_generator):
         
         data_obj = struct_cls.from_buffer_copy(raw_data)
         return data_obj
+
+    def __check_topic_name_validation__(self, name: str) -> bool:
+        PATTERN_STRICT = re.compile(r'^[a-z0-9](?:[a-z0-9_]*[a-z0-9])?$')
+        if not isinstance(name, str):
+            return False
+        return bool(PATTERN_STRICT.fullmatch(name))
 
     def get_struct_def(self, topic_name):
         if topic_name not in self.__struct_cache:

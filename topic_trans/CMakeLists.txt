@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.0.2)
 project(uORB_Topic_Monitor LANGUAGES C CXX)
 
+set(CMAKE_BUILD_TYPE Debug)
+set(CMAKE_CXX_FLAGS_DEBUG "-g -O0")
+
 option(CROSS_COMPILE "Use ARM cross compiler arm-none-linux-gnueabihf" OFF)
 
 if (CROSS_COMPILE)
@@ -12,7 +15,6 @@ else ()
    set(CMAKE_C_COMPILER gcc)
    set(CMAKE_CXX_COMPILER g++)
 endif ()
-
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

@@ -1,0 +1,16 @@
+1. gdb 直接运行程序，实时捕获崩溃
+    gdb ./uORB_Topic_Monitor
+    run
+
+2. 程序崩溃瞬间自动停在出错代码行，输入
+    bt          # 打印完整调用栈（最常用）
+    bt full     # 栈帧+局部变量全部打印
+    list        # 查看崩溃附近源码
+    print var   # 查看变量值
+    info locals # 查看当前栈所有局部变量
+
+3. 事后分析 core dump 文件（后台服务崩溃首选）
+    专门检测非法内存读写，运行稍慢：
+    valgrind --leak-check=full ./uORB_Topic_Monitor
+
+

@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/bit/Desktop/develop/uORB_Topic_Monitor/topic_trans/./inc
 
-CXX_FLAGS = -std=gnu++11
+CXX_FLAGS = -g -O0 -std=gnu++11
 
