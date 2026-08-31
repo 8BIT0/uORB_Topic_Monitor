@@ -2,7 +2,6 @@ from definition.share_data_header import *
 from definition.topic import *
 from file_generator import *
 import importlib.util
-import queue
 import sys
 import re
 
