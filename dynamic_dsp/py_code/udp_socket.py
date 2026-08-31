@@ -92,6 +92,9 @@ class udp_socket():
 
         return None
 
+    def send_to_target(self, data : bytearray, ip : str, port : int):
+        self.__udp_send.sendto(data, (ip, port))
+
     def receive_topic(self):
         data, addr = self.__udp_recv.recvfrom(self.__max_rec_size)
         return data
